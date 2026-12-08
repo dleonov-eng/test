@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Топливный кризис — Таймлапс</title>
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js" integrity="sha384-e6nUZLBkQ86NJ6TVVKAeSaK8jWa3NhkYWZFomE39AvDbQWeie9PlQqM3pmYW5d1g" crossorigin="anonymous"></script>
 <style>
 * { margin:0; padding:0; box-sizing:border-box; }
 body { font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif; background:#0f1117; color:#e0e0e0; padding:20px; }
@@ -97,12 +97,20 @@ tr:hover { background:#1a1d29; }
   th, td { padding:4px 6px; }
 }
 </style>
-</head>
-<body>
+<style>
+body{max-width:1440px;margin:auto;background:radial-gradient(ellipse at top left,#1a332e,transparent 52rem),#0f1117}
+.epoch-nav{border-bottom:1px solid #54756c;padding:12px 0 20px;margin-bottom:18px;display:flex;gap:18px;flex-wrap:wrap}.epoch-nav a{color:#9edbc9}.epoch-mark{border-left:4px solid #e6b777;margin:14px 0;padding:12px 16px;background:#21322f;max-width:90ch;line-height:1.5}
+h1{font-family:Georgia,serif;font-size:clamp(28px,4vw,50px)}.toggle input{display:block;position:absolute;opacity:0}.toggle:focus-within{outline:2px solid #9edbc9}
+</style>
+<link rel="stylesheet" href="atlas.css"></head>
+<body class="atlas-history">
 
-<h1>Топливный кризис — Таймлапс</h1>
+<nav class="atlas-nav" aria-label="Разделы атласа"><strong>АТЛАС / ТОПЛИВО</strong><a href="./">Обзор</a><a href="timelapse_fuel_crisis.html?v=20" aria-current="page">Динамика</a><a href="stations_detail.html">Реестр АЗС</a></nav>
+<header class="atlas-head"><span class="atlas-kicker">02 / Временные ряды · ГдеБЕНЗ</span><h1>Динамика топлива</h1><p>Сравните наличие топлива по дням, неделям или месяцам. Для городских рядов Бензонавта откройте <a href="./#daily" style="color:inherit">обзор источников</a>.</p></header>
+<p class="epoch-mark"><b>Первичная методика.</b> Здесь один непрерывный ряд ГдеБЕНЗ: доля положительных срезов среди учтённых, а не доля всех АЗС России. С 9 декабря 2026 года ведём также постанционное сравнение с Бензонавтом. Его ретроспектива показана отдельно и не изменяет старый ряд.</p>
 <p class="subtitle" id="period">Загрузка...</p>
 
+<h2>Россия · выбранный период</h2>
 <div class="summary" id="summary"></div>
 
 <h2>Динамика по дням (Вся РФ / ФО / Субъект / Город)</h2>
@@ -242,7 +250,7 @@ function updateSummary() {
 
 async function loadData() {
   try {
-    const resp = await fetch('presentation_data.json?v=' + Date.now());
+    const resp = await fetch('presentation_data.json', {cache:'no-cache'});
     if (resp.status !== 200) throw new Error('HTTP ' + resp.status);
     DATA = await resp.json();
     init();
@@ -432,6 +440,15 @@ function init() {
     cityChart = new Chart(ctx, {
       type: 'line',
       data: { labels: seriesDates, datasets: datasets },
+      plugins: [{id:'methodBoundary',afterDatasetsDraw(chart) {
+        const dates=chart.data.labels, first='2026-12-09';
+        if(!dates.length || dates[0]>=first || dates.at(-1)<first)return;
+        const x=chart.scales.x.getPixelForValue(dates.findIndex(d=>d>=first));
+        const c=chart.ctx, box=chart.chartArea;c.save();c.strokeStyle='#e6b777';
+        c.setLineDash([4,4]);c.beginPath();c.moveTo(x,box.top);c.lineTo(x,box.bottom);c.stroke();
+        c.fillStyle='#e6b777';c.font='12px sans-serif';
+        c.fillText('Начало второго источника',Math.max(box.left,Math.min(x+4,box.right-154)),box.top+14);c.restore();
+      }}],
       options: {
         responsive: true, maintainAspectRatio: false,
         plugins: { legend: { labels: { color: '#ccc', boxWidth: 12, font: { size: window.innerWidth < 768 ? 10 : 12 } } } },
