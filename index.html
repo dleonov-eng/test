@@ -13,6 +13,7 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,t
 </style>
 <link rel="stylesheet" href="atlas.css"><nav class="atlas-nav" aria-label="Разделы атласа"><strong>АТЛАС / ТОПЛИВО</strong><a href="./" aria-current="page">Обзор</a><a href="timelapse_fuel_crisis.html?v=20">Динамика</a><a href="stations_detail.html">Реестр АЗС</a></nav>
 <main><span class="tag">Мониторинг · Россия</span><h1>Наличие топлива</h1><p>Два источника отвечают на разные вопросы. ГдеБЕНЗ хранит отметки по АЗС; Бензонавт также показывает, какую долю наблюдаемого времени топливо было доступно.</p>
+<div data-unified="overview"></div><script defer src="unified_view.js"></script>
 <div class="epochs"><section><small>01 / ПЕРВИЧНАЯ МЕТОДИКА · с 2026-06-27</small><h2>Отметки АЗС</h2><p>Базовый ряд ГдеБЕНЗ продолжается отдельно. На историческом графике «есть топливо» включает дизель; для бензина включите «Только ДТ = нет».</p><a href="timelapse_fuel_crisis.html?v=20">Открыть историю →</a></section>
 <section><small>02 / СРАВНЕНИЕ ИСТОЧНИКОВ</small><h2>Два взгляда</h2><p>Первый постанционный срез Бензонавта в основной БД: <b>2026-12-09 00:43:05 МСК</b>. Более ранние дни Бензонавт передал задним числом. Это не продолжение старой кривой.</p><a href="#daily">Динамика города ↓</a></section></div>
 <section class="panel" id="daily"><span class="tag">Бензонавт / закрытые дни</span><h2>Сколько времени топливо было в наличии?</h2><p>Доля минут с топливом среди минут с известным статусом по методике источника. Не процент всех АЗС. Незавершённый день исключён; пробел означает отсутствие оценки.</p>
@@ -20,12 +21,12 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,t
 <p id="caption" role="status">Выберите город для загрузки ряда. Доступно: 1737.</p><svg id="chart" viewBox="0 0 800 150" preserveAspectRatio="none" role="img" aria-label="Доля времени с топливом, шкала от 0 до 100 процентов" hidden></svg>
 <details id="detail" hidden><summary>Даты и значения таблицей</summary><table><thead><tr><th>Дата</th><th>Доля времени</th><th>Активных АЗС</th></tr></thead><tbody></tbody></table></details></section>
 <section class="panel"><span class="tag">Контроль качества</span><h2>Что даёт второй источник?</h2><p>Выборка: 589 пар карточек с единственным взаимным кандидатом в пределах 60 м. Близость координат — признак возможного совпадения, не доказательство идентичности АЗС.</p>
-<table><thead><tr><th>Покрытие в этой выборке</th><th>Бензонавт</th><th>ГдеБЕНЗ</th></tr></thead><tbody><tr><td>Хотя бы одна цена (любой давности)</td><td>425</td><td>532</td></tr><tr><td>Есть разбивка по маркам</td><td>545</td><td>140</td></tr><tr><td>Есть отметка с датой не старше 72 часов</td><td>457</td><td>362</td></tr></tbody></table>
-<p>Подтверждённое обоими источниками «нет бензина»: 48 пар. Сравнений конкретной марки при положительной отметке ГдеБЕНЗ: 245, совпадений: 236. Отметкам не более 72 часов, разница между ними не более 6 часов. Для ГдеБЕНЗ используем датированные отметки nearby, время без смещения трактуем как МСК. Пропуски не считаются отрицанием; согласие не измеряет истинность.</p></section>
-<footer><small>Локальная сборка: 09.12.2026 02:02 · Источники: <a href="https://benzonavt.ru/">Бензонавт</a> и <a href="https://gdebenz.ru/">ГдеБЕНЗ</a></small></footer></main>
+<table><thead><tr><th>Покрытие в этой выборке</th><th>Бензонавт</th><th>ГдеБЕНЗ</th></tr></thead><tbody><tr><td>Хотя бы одна цена (любой давности)</td><td>425</td><td>532</td></tr><tr><td>Есть разбивка по маркам</td><td>546</td><td>31</td></tr><tr><td>Есть отметка с датой не старше 72 часов</td><td>456</td><td>363</td></tr></tbody></table>
+<p>Подтверждённое обоими источниками «нет бензина»: 47 пар. Сравнений конкретной марки при положительной отметке ГдеБЕНЗ: 73, совпадений: 65. Отметкам не более 72 часов, разница между ними не более 6 часов. Для ГдеБЕНЗ используем датированные отметки nearby, время без смещения трактуем как МСК. Пропуски не считаются отрицанием; согласие не измеряет истинность.</p></section>
+<footer><small>Локальная сборка: 09.12.2026 05:24 · Источники: <a href="https://benzonavt.ru/">Бензонавт</a> и <a href="https://gdebenz.ru/">ГдеБЕНЗ</a></small></footer></main>
 <script>
 let series;
-document.querySelector('form').addEventListener('submit',async event=>{
+document.querySelector('#daily form').addEventListener('submit',async event=>{
  event.preventDefault(); const key=document.querySelector('#city').value.split(' · ').pop().trim();
  const caption=document.querySelector('#caption'),svg=document.querySelector('#chart'),det=document.querySelector('#detail');
  svg.hidden=det.hidden=true;svg.style.display='none';caption.textContent='Загружаем дневные ряды…';
