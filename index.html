@@ -21,9 +21,9 @@ table{border-collapse:collapse;width:100%;font-variant-numeric:tabular-nums}td,t
 <p id="caption" role="status">Выберите город для загрузки ряда. Доступно: 1741.</p><svg id="chart" viewBox="0 0 800 150" preserveAspectRatio="none" role="img" aria-label="Доля времени с топливом, шкала от 0 до 100 процентов" hidden></svg>
 <details id="detail" hidden><summary>Даты и значения таблицей</summary><table><thead><tr><th>Дата</th><th>Доля времени</th><th>Активных АЗС</th></tr></thead><tbody></tbody></table></details></section>
 <section class="panel"><span class="tag">Контроль качества</span><h2>Что даёт второй источник?</h2><p>Выборка: 587 пар карточек с единственным взаимным кандидатом в пределах 60 м. Близость координат — признак возможного совпадения, не доказательство идентичности АЗС.</p>
-<table><thead><tr><th>Покрытие в этой выборке</th><th>Бензонавт</th><th>ГдеБЕНЗ</th></tr></thead><tbody><tr><td>Хотя бы одна цена (любой давности)</td><td>438</td><td>531</td></tr><tr><td>Есть разбивка по маркам</td><td>544</td><td>262</td></tr><tr><td>Есть отметка с датой не старше 72 часов</td><td>384</td><td>343</td></tr></tbody></table>
+<table><thead><tr><th>Покрытие в этой выборке</th><th>Бензонавт</th><th>ГдеБЕНЗ</th></tr></thead><tbody><tr><td>Хотя бы одна цена (любой давности)</td><td>438</td><td>531</td></tr><tr><td>Есть разбивка по маркам</td><td>544</td><td>220</td></tr><tr><td>Есть отметка с датой не старше 72 часов</td><td>384</td><td>336</td></tr></tbody></table>
 <p>Подтверждённое обоими источниками «нет бензина»: 2 пар. Сравнений конкретной марки при положительной отметке ГдеБЕНЗ: 66, совпадений: 4. Отметкам не более 72 часов, разница между ними не более 6 часов. Для ГдеБЕНЗ используем датированные отметки nearby, время без смещения трактуем как МСК. Пропуски не считаются отрицанием; согласие не измеряет истинность.</p></section>
-<footer><small>Локальная сборка: 24.12.2026 14:44 · Источники: <a href="https://benzonavt.ru/">Бензонавт</a> и <a href="https://gdebenz.ru/">ГдеБЕНЗ</a></small></footer></main>
+<footer><small>Локальная сборка: 24.12.2026 20:39 · Источники: <a href="https://benzonavt.ru/">Бензонавт</a> и <a href="https://gdebenz.ru/">ГдеБЕНЗ</a></small></footer></main>
 <script>
 let series;
 document.querySelector('#daily form').addEventListener('submit',async event=>{
